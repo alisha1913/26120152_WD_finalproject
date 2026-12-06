@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guru Nanak General Store, Rohtak</title>
+  <meta name="description" content="Local general, fruit and vegetable store in Sector 14, Rohtak with home delivery and phone or WhatsApp orders.">
+  <style>
+/* style.css - warm farmhouse look. Colours are set once here as variables. */
+:root {
+  --green: #526B4D;
+  --sand: #D5C6A1;
+  --ivory: #F4F0E6;
+  --terracotta: #B96E50;
+  --charcoal: #383B30;
+  --card: #FBF8F0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Verdana, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--charcoal);
+  background: var(--ivory);
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--green); line-height: 1.25; margin: 0 0 0.5rem; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; }
+a { color: var(--green); }
+img { max-width: 100%; display: block; }
+.container { max-width: 1050px; margin: 0 auto; padding: 0 1rem; }
+section { padding: 2rem 0; }
+
+/* ---------- Header ---------- */
+.site-header { background: var(--green); color: var(--ivory); border-bottom: 5px solid var(--terracotta); position: sticky; top: 0; z-index: 10; }
+.header-inner { max-width: 1050px; margin: 0 auto; padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.logo { font-family: Georgia, serif; font-size: 1.2rem; font-weight: bold; color: var(--ivory); text-decoration: none; margin-right: auto; line-height: 1.2; }
+.logo span { display: block; font-size: 0.85rem; font-weight: normal; color: var(--sand); }
+.menu-button { background: none; border: 2px solid var(--sand); color: var(--ivory); padding: 0.4rem 0.7rem; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+.cart-link { color: var(--ivory); text-decoration: none; font-weight: bold; border: 2px solid var(--sand); border-radius: 6px; padding: 0.35rem 0.7rem; }
+.cart-count { display: inline-block; min-width: 1.5rem; text-align: center; background: var(--terracotta); color: #fff; border-radius: 1rem; padding: 0 0.4rem; margin-left: 0.2rem; }
+.main-nav { display: none; width: 100%; flex-direction: column; }
+.main-nav.open { display: flex; }
+.main-nav a { color: var(--ivory); text-decoration: none; padding: 0.6rem 0.2rem; border-top: 1px solid rgba(244, 240, 230, 0.25); }
+.main-nav a.current { color: var(--sand); font-weight: bold; }
+
+/* ---------- Buttons ---------- */
+.button { display: inline-block; background: var(--green); color: #fff; border: 2px solid var(--green); border-radius: 6px; padding: 0.6rem 1.1rem; font-size: 1rem; font-family: inherit; font-weight: bold; text-decoration: none; cursor: pointer; }
+.button:hover, .button:focus { background: var(--charcoal); border-color: var(--charcoal); }
+.button-outline { background: transparent; color: var(--green); }
+.button-outline:hover, .button-outline:focus { color: #fff; }
+.button-small { padding: 0.4rem 0.8rem; font-size: 0.95rem; }
+.remove-button { background: none; border: none; color: var(--charcoal); text-decoration: underline; cursor: pointer; font-size: 0.9rem; font-family: inherit; }
+.button-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+/* ---------- Home page ---------- */
+.hero { background: var(--sand); }
+.hero .container { display: grid; gap: 1.5rem; }
+.hero p { max-width: 36rem; }
+.info-card, .card { background: var(--card); border: 2px dashed var(--sand); border-radius: 10px; padding: 1.1rem; }
+.hero .info-card { border-color: var(--green); }
+.info-card p { margin: 0.3rem 0; }
+.grid-3 { display: grid; gap: 1rem; }
+.card h3 { border-bottom: 3px solid var(--terracotta); display: inline-block; padding-bottom: 0.15rem; }
+.steps { padding-left: 1.2rem; }
+.steps li { margin-bottom: 0.4rem; }
+.band { background: var(--sand); }
+
+/* ---------- Page title ---------- */
+.page-title { background: var(--sand); padding: 1.5rem 0; }
+.page-title p { margin: 0; max-width: 40rem; }
+.notice { background: var(--card); border-left: 5px solid var(--terracotta); padding: 0.7rem 1rem; margin: 1rem 0; font-size: 0.95rem; }
+
+/* ---------- Shop ---------- */
+.shop-tools { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+.filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-button { background: var(--card); border: 2px solid var(--green); color: var(--green); border-radius: 20px; padding: 0.3rem 0.9rem; font-size: 0.95rem; font-family: inherit; cursor: pointer; }
+.filter-button.active { background: var(--green); color: #fff; }
+input[type="text"], input[type="number"], select, textarea { font-family: inherit; font-size: 1rem; padding: 0.5rem; border: 2px solid var(--sand); border-radius: 6px; background: #fff; color: var(--charcoal); width: 100%; }
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+.product-card { background: var(--card); border: 2px solid var(--sand); border-radius: 10px; padding: 0.6rem; display: flex; flex-direction: column; }
+.product-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--sand); }
+.product-card h3 { font-size: 1rem; margin-top: 0.5rem; }
+.product-card .pack { margin: 0; font-size: 0.9rem; }
+.product-card .price { margin: 0.2rem 0 0.5rem; font-weight: bold; font-size: 1.1rem; }
+.product-card .button { margin-top: auto; }
+.empty-note { grid-column: 1 / -1; padding: 1rem; background: var(--card); border: 2px dashed var(--sand); border-radius: 10px; }
+
+/* ---------- Forms, cart and lists ---------- */
+.form-grid { display: grid; gap: 0.9rem; margin: 1rem 0; }
+label { font-weight: bold; display: block; margin-bottom: 0.2rem; }
+fieldset { border: 2px solid var(--sand); border-radius: 6px; }
+.check-label { font-weight: normal; display: inline-block; margin-right: 1rem; }
+.error-text { color: #8a2d12; font-weight: bold; min-height: 1.4rem; }
+
+.cart-row, .list-row { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 0.8rem; align-items: center; background: var(--card); border: 2px solid var(--sand); border-radius: 10px; padding: 0.7rem; margin-bottom: 0.6rem; }
+.qty-box { display: flex; align-items: center; gap: 0.3rem; }
+.qty-box input { width: 4.5rem; text-align: center; }
+.qty-box button { width: 2.2rem; height: 2.2rem; border: 2px solid var(--green); background: #fff; color: var(--green); border-radius: 6px; font-size: 1.1rem; cursor: pointer; }
+.line-total { font-weight: bold; text-align: right; }
+.total-box { background: var(--card); border: 2px solid var(--green); border-radius: 10px; padding: 1rem; margin-top: 1rem; }
+.total-line { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; }
+
+.day-grid { display: grid; gap: 0.8rem; }
+.day-card { background: var(--card); border: 2px dashed var(--sand); border-radius: 10px; padding: 0.8rem; }
+.day-card ul { margin: 0; padding-left: 1.1rem; }
+.subtotal-line { display: flex; justify-content: space-between; font-weight: bold; margin: 0.5rem 0; }
+.add-item-form { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+
+.map-box iframe { width: 100%; height: 300px; border: 2px solid var(--sand); border-radius: 10px; }
+
+/* ---------- Footer and message ---------- */
+.site-footer { background: var(--charcoal); color: var(--ivory); padding: 1.5rem 0; margin-top: 2rem; border-top: 5px solid var(--terracotta); font-size: 0.95rem; }
+.site-footer a { color: var(--sand); }
+.site-footer p { margin: 0.25rem 0; }
+.message { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); background: var(--charcoal); color: var(--ivory); padding: 0.7rem 1.1rem; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 20; max-width: 90%; text-align: center; }
+.message.show { opacity: 1; }
+[hidden] { display: none !important; }
+
+/* ---------- Bigger screens ---------- */
+@media (min-width: 800px) {
+  h1 { font-size: 2.4rem; }
+  .menu-button { display: none; }
+  .main-nav { display: flex; flex-direction: row; width: auto; gap: 1rem; order: 2; }
+  .main-nav a { border-top: none; padding: 0.3rem 0.2rem; }
+  .cart-link { order: 3; }
+  .hero .container { grid-template-columns: 1.4fr 1fr; align-items: center; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .shop-tools { flex-direction: row; justify-content: space-between; align-items: center; }
+  .shop-tools input { max-width: 18rem; }
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .form-grid { grid-template-columns: repeat(3, 1fr); }
+  .form-grid .wide { grid-column: 1 / -1; }
+  .cart-row { grid-template-columns: 1fr auto 6rem auto; }
+  .list-row { grid-template-columns: 1fr auto 5rem auto; }
+  .other-row { grid-template-columns: 1fr auto auto; }
+  .day-grid { grid-template-columns: repeat(3, 1fr); }
+  .add-item-form { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
+  .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+}
+
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#home">Guru Nanak<span>General Store, Rohtak</span></a>
+    <a class="cart-link" href="#cart" aria-label="Cart">Cart <span id="cartCount" class="cart-count">0</span></a>
+    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mainNav">&#9776; Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main menu">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#planner">Meal Planner</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="page" id="page-home" hidden>
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>Fruit, vegetables and everyday groceries from Sector 14, Rohtak</h1>
+        <p>Guru Nanak General Store is a local general, fruit and vegetable store. Order by phone or WhatsApp and get it delivered to your home.</p>
+        <div class="button-row">
+          <a class="button" href="#shop">Shop now</a>
+          <a class="button button-outline" href="#planner">Plan my meals</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <h2>Visit or order</h2>
+        <p><strong>Address:</strong><br>Shop No. 73, Sector 14,<br>Rohtak, Haryana, India</p>
+        <p><strong>Phone / WhatsApp:</strong><br><a href="tel:+919254246071">+91 9254246071</a></p>
+        <p><strong>Home delivery:</strong> Yes</p>
+        <p><a href="#contact">Location and delivery details</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>What you can do on this website</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Browse the shop</h3><p>Look through vegetables, fruits, staples and spices, then add what you need to your cart.</p></div>
+        <div class="card"><h3>Plan your meals</h3><p>Enter your family size and number of days. Get meal ideas and one combined shopping list.</p></div>
+        <div class="card"><h3>Order on WhatsApp</h3><p>Send your cart to the shop in one tap. The shop confirms the price and delivery time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <h2>How ordering works</h2>
+      <ol class="steps">
+        <li>Add products to your cart from the <a href="#shop">shop</a>, or from a <a href="#planner">meal plan</a>.</li>
+        <li>Open the <a href="#cart">cart</a> and change quantities if needed.</li>
+        <li>Press <strong>Order on WhatsApp</strong>. Your order message opens in WhatsApp, ready to send.</li>
+        <li>The shop confirms your order. You can also just call +91 9254246071.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<main class="page" id="page-shop" hidden>
+  <div class="page-title"><div class="container">
+    <h1>Shop</h1>
+    <p>Choose a category or search for a product.</p>
+  </div></div>
+  <section>
+    <div class="container">
+      <p class="notice"><strong>Sample products and prices.</strong> This list is an example for the website. Please confirm real availability and prices with the shop when you order.</p>
+      <div class="shop-tools">
+        <div class="filter-buttons" id="categoryButtons"></div>
+        <input type="text" id="searchBox" placeholder="Search products" aria-label="Search products">
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+</main>
+<main class="page" id="page-planner" hidden>
+  <div class="page-title"><div class="container">
+    <h1>Meal-to-grocery planner</h1>
+    <p>Tell us about your family and we will suggest meals and a combined ingredient list.</p>
+  </div></div>
+
+  <section>
+    <div class="container">
+      <p class="notice">This planner picks from a built-in list of 15 simple recipes. It is not AI. Amounts are estimates per person, so adjust the list to suit your family.</p>
+      <form id="plannerForm">
+        <div class="form-grid">
+          <div><label for="people">Number of people</label><input type="number" id="people" min="1" max="20" value="4" required></div>
+          <div><label for="days">Number of days (1 to 7)</label><input type="number" id="days" min="1" max="7" value="3" required></div>
+          <div><label for="diet">Food preference</label>
+            <select id="diet">
+              <option value="vegan">Vegetarian, no dairy or eggs</option>
+              <option value="vegetarian" selected>Vegetarian (with dairy)</option>
+              <option value="egg">Vegetarian and eggs</option>
+            </select>
+          </div>
+          <fieldset class="wide">
+            <legend>Meals to plan</legend>
+            <label class="check-label"><input type="checkbox" name="meal" value="breakfast"> Breakfast</label>
+            <label class="check-label"><input type="checkbox" name="meal" value="lunch" checked> Lunch</label>
+            <label class="check-label"><input type="checkbox" name="meal" value="dinner" checked> Dinner</label>
+          </fieldset>
+          <div class="wide"><label class="check-label"><input type="checkbox" id="noOnionGarlic"> Avoid onion and garlic</label></div>
+        </div>
+        <p class="error-text" id="plannerError" role="alert"></p>
+        <button type="submit" class="button">Make my plan</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="results" hidden>
+    <div class="container">
+      <h2>Your meal plan</h2>
+      <p id="planSummary"></p>
+      <div class="day-grid" id="planList"></div>
+    </div>
+    <div class="container" style="margin-top:2rem">
+      <h2>Your grocery list</h2>
+      <p>You can change any amount or remove any item.</p>
+      <div class="two-columns">
+        <div>
+          <h3>Sold by Guru Nanak General Store</h3>
+          <p><small>Amounts are shown in packs. Only these items go into the cart.</small></p>
+          <div id="shopList"></div>
+          <p class="subtotal-line"><span>Estimated total (sample prices)</span><span id="shopSubtotal">₹0</span></p>
+          <button type="button" class="button" onclick="addShopItemsToCart()">Add shop items to cart</button>
+          <p id="goToCart" hidden><a href="#cart">Go to cart &rarr;</a></p>
+        </div>
+        <div>
+          <h3>Other ingredients (buy elsewhere)</h3>
+          <p><small>These are not in the shop's product list, so they are not added to the cart.</small></p>
+          <div id="otherList"></div>
+          <form id="ownItemForm" class="add-item-form">
+            <div><label for="ownItemName">Add your own item</label><input type="text" id="ownItemName" required></div>
+            <div><label for="ownItemAmount">Amount</label><input type="number" id="ownItemAmount" min="1" value="1"></div>
+            <div><label for="ownItemUnit">Unit</label><select id="ownItemUnit"><option>pcs</option><option>g</option><option>ml</option></select></div>
+            <button type="submit" class="button button-small">Add</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<main class="page" id="page-cart" hidden>
+  <div class="page-title"><div class="container">
+    <h1>Your cart</h1>
+    <p>Change quantities, then send your order to the shop on WhatsApp.</p>
+  </div></div>
+  <section>
+    <div class="container">
+      <div id="cartItems"></div>
+      <div id="cartSummary" hidden>
+        <div class="total-box">
+          <p class="total-line"><span>Total (sample prices)</span><span id="cartTotal">₹0</span></p>
+          <p><small>The shop confirms the final price and delivery details after you send the order.</small></p>
+        </div>
+        <h2 style="margin-top:1.5rem">Delivery details (optional)</h2>
+        <div class="form-grid">
+          <div><label for="customerName">Your name</label><input type="text" id="customerName"></div>
+          <div class="wide" style="grid-column: span 2"><label for="customerAddress">Delivery address</label><input type="text" id="customerAddress"></div>
+        </div>
+        <div class="button-row">
+          <button type="button" class="button" onclick="sendWhatsAppOrder()">Order on WhatsApp</button>
+          <a class="button button-outline" href="tel:+919254246071">Call +91 9254246071</a>
+          <button type="button" class="button button-outline" onclick="emptyCart()">Empty cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<main class="page" id="page-contact" hidden>
+  <div class="page-title"><div class="container">
+    <h1>Contact, location and delivery</h1>
+    <p>Call, message on WhatsApp or visit the shop.</p>
+  </div></div>
+  <section>
+    <div class="container two-columns">
+      <div>
+        <div class="card">
+          <h2>Guru Nanak General Store</h2>
+          <p><strong>Address:</strong><br>Shop No. 73, Sector 14,<br>Rohtak, Haryana, India</p>
+          <p><strong>Order by phone or WhatsApp:</strong><br><a href="tel:+919254246071">+91 9254246071</a></p>
+          <div class="button-row">
+            <a class="button" href="tel:+919254246071">Call now</a>
+            <a class="button button-outline" href="https://wa.me/919254246071" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <h2>Delivery information</h2>
+          <ul>
+            <li>The shop offers home delivery.</li>
+            <li>You can order by phone, by WhatsApp, or by sending your cart from this website.</li>
+            <li>Delivery area, charges, minimum order and opening hours are not listed here. Please ask the shop when you order.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="map-box">
+          <iframe title="Map showing Shop No. 73, Sector 14, Rohtak" loading="lazy"
+            src="https://www.google.com/maps?q=Shop+No.+73,+Sector+14,+Rohtak,+Haryana,+India&amp;output=embed"></iframe>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shop+No.+73,+Sector+14,+Rohtak,+Haryana,+India" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        </div>
+        <form id="contactForm" class="card" style="margin-top:1rem">
+          <h2>Send a message on WhatsApp</h2>
+          <p><small>This opens WhatsApp with your message ready to send.</small></p>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div><label for="contactName">Your name</label><input type="text" id="contactName" required></div>
+            <div><label for="contactMessage">Message</label><textarea id="contactMessage" rows="3" required></textarea></div>
+          </div>
+          <button type="submit" class="button">Open WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Guru Nanak General Store</strong> · Shop No. 73, Sector 14, Rohtak, Haryana, India</p>
+    <p>Orders: <a href="tel:+919254246071">+91 9254246071</a> (phone or WhatsApp)</p>
+    <p>Web Development final project. Product list and prices are sample data until confirmed by the shop.</p>
+  </div>
+</footer>
+<div class="message" id="message" role="status" aria-live="polite"></div>
+<script>
+// data.js - shop details, products, other ingredients and recipes.
+// Edit this file to change what the website sells. Prices are SAMPLE prices.
+
+const SHOP_NAME = "Guru Nanak General Store";
+const SHOP_PHONE = "+91 9254246071";
+const WHATSAPP_NUMBER = "919254246071"; // country code 91 + number, no + or spaces
+const SHOP_ADDRESS = "Shop No. 73, Sector 14, Rohtak, Haryana, India";
+
+const categories = ["Vegetables", "Fruits", "Staples & Spices"];
+
+// packSize is the amount in one pack, in the ingredient unit (g, ml or pcs).
+// The planner uses packSize to work out how many packs to buy.
+const products = [
+  { id: "potato", name: "Potato (Aloo)", category: "Vegetables", price: 30, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBvdGF0byAoQWxvbykiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0U0RENDMCIvPjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyNzYiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjAwIiByeD0iMTA1IiByeT0iMTIiIGZpbGw9IiMzODNCMzAiIG9wYWNpdHk9Ii4xMiIvPgo8ZWxsaXBzZSBjeD0iMTUwIiBjeT0iMTMwIiByeD0iNDYiIHJ5PSIzNCIgZmlsbD0iI0M5QTA2QiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDE1MCAxMzApIi8+PGNpcmNsZSBjeD0iMTQwIiBjeT0iMTI1IiByPSIzIiBmaWxsPSIjN2E1YTNhIi8+PGNpcmNsZSBjeD0iMTY0IiBjeT0iMTM4IiByPSIzIiBmaWxsPSIjN2E1YTNhIi8+PGVsbGlwc2UgY3g9IjI1MCIgY3k9IjEyNSIgcng9IjQ2IiByeT0iMzQiIGZpbGw9IiNDOUEwNkIiIHRyYW5zZm9ybT0icm90YXRlKDIwIDI1MCAxMjUpIi8+PGNpcmNsZSBjeD0iMjQwIiBjeT0iMTIwIiByPSIzIiBmaWxsPSIjN2E1YTNhIi8+PGNpcmNsZSBjeD0iMjY0IiBjeT0iMTMzIiByPSIzIiBmaWxsPSIjN2E1YTNhIi8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9Ijk1IiByeD0iNDYiIHJ5PSIzNCIgZmlsbD0iI0M5QTA2QiIgdHJhbnNmb3JtPSJyb3RhdGUoNSAyMDAgOTUpIi8+PGNpcmNsZSBjeD0iMTkwIiBjeT0iOTAiIHI9IjMiIGZpbGw9IiM3YTVhM2EiLz48Y2lyY2xlIGN4PSIyMTQiIGN5PSIxMDMiIHI9IjMiIGZpbGw9IiM3YTVhM2EiLz4KPC9zdmc+" },
+  { id: "onion", name: "Onion (Pyaz)", category: "Vegetables", price: 35, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik9uaW9uIChQeWF6KSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRTREQ0MwIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0yMDAgNTUgUTI1MCA5MCAyNDUgMTMwIFEyMzAgMTc1IDIwMCAxNzUgUTE3MCAxNzUgMTU1IDEzMCBRMTUwIDkwIDIwMCA1NVoiIGZpbGw9IiNDNzdENUIiLz48cGF0aCBkPSJNMjAwIDU1IHE0IC0yMCAxMCAtMjYiIHN0cm9rZT0iI0M3N0Q1QiIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTIwMCA2MCBMMjAwIDE3MiBNMTgyIDc1IFExNjggMTI1IDE5MCAxNzIgTTIxOCA3NSBRMjMyIDEyNSAyMTAgMTcyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==" },
+  { id: "tomato", name: "Tomato (Tamatar)", category: "Vegetables", price: 40, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRvbWF0byAoVGFtYXRhcikiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0U0RENDMCIvPjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyNzYiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjAwIiByeD0iMTA1IiByeT0iMTIiIGZpbGw9IiMzODNCMzAiIG9wYWNpdHk9Ii4xMiIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMjAiIHI9IjYyIiBmaWxsPSIjQzg0NDJGIi8+PGVsbGlwc2UgY3g9IjE4MCIgY3k9IjEwMCIgcng9IjE0IiByeT0iMjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIgdHJhbnNmb3JtPSJyb3RhdGUoMzAgMTgwIDEwMCkiLz48cGF0aCBkPSJNMjAwIDYwIHE4IC0yMiAzMCAtMjIgcS00IDIyIC0zMCAyMiIgZmlsbD0iIzUyNkI0RCIvPgo8L3N2Zz4=" },
+  { id: "spinach", name: "Spinach (Palak)", category: "Vegetables", price: 20, packLabel: "250 g", packSize: 250, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNwaW5hY2ggKFBhbGFrKSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRTREQ0MwIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMDUiIHJ4PSIyNiIgcnk9IjYyIiBmaWxsPSIjM2Y3YTNiIiB0cmFuc2Zvcm09InJvdGF0ZSgtNDAgMjAwIDE2MCkiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTA1IiByeD0iMjYiIHJ5PSI2MiIgZmlsbD0iIzNmN2EzYiIgdHJhbnNmb3JtPSJyb3RhdGUoMCAyMDAgMTYwKSIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMDUiIHJ4PSIyNiIgcnk9IjYyIiBmaWxsPSIjM2Y3YTNiIiB0cmFuc2Zvcm09InJvdGF0ZSg0MCAyMDAgMTYwKSIvPjxyZWN0IHg9IjE5NiIgeT0iMTUwIiB3aWR0aD0iOCIgaGVpZ2h0PSI0NSIgZmlsbD0iIzNmNWEzYiIvPgo8L3N2Zz4=" },
+  { id: "cauliflower", name: "Cauliflower (Gobhi)", category: "Vegetables", price: 25, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNhdWxpZmxvd2VyIChHb2JoaSkiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0U0RENDMCIvPjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyNzYiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjAwIiByeD0iMTA1IiByeT0iMTIiIGZpbGw9IiMzODNCMzAiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTIwIDEzMCBxLTEwIC0zMCAyMCAtNDAgcTEwIDIwIC0yMCA0MCBNMjgwIDEzMCBxMTAgLTMwIC0yMCAtNDAgcS0xMCAyMCAyMCA0MCIgZmlsbD0iIzUyNkI0RCIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjEwNSIgcj0iMzAiIGZpbGw9IiNGMUVCRDYiLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSIxMDUiIHI9IjMwIiBmaWxsPSIjRjFFQkQ2Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iODAiIHI9IjMyIiBmaWxsPSIjRjFFQkQ2Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTI1IiByPSIzNiIgZmlsbD0iI0YxRUJENiIvPgo8L3N2Zz4=" },
+  { id: "carrot", name: "Carrot (Gajar)", category: "Vegetables", price: 25, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNhcnJvdCAoR2FqYXIpIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFNERDQzAiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzAgMjAwIDEyMCkiPjxwYXRoIGQ9Ik0xMjAgMTAwIEwyOTUgMTIwIEwxMjAgMTQyIFExMDUgMTIxIDEyMCAxMDBaIiBmaWxsPSIjRTA3OTJCIi8+PC9nPjxwYXRoIGQ9Ik0xMTUgODUgcS01IC0zNSAxNSAtNTAgcTggMjUgLTUgNTAgTTEyOCA5MCBxMTAgLTMyIDM1IC0zNSBxLTIgMjUgLTIwIDQyIiBmaWxsPSIjNTI2QjREIi8+Cjwvc3ZnPg==" },
+  { id: "peas", name: "Green Peas (Matar)", category: "Vegetables", price: 50, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyZWVuIFBlYXMgKE1hdGFyKSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRTREQ0MwIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0xMTAgMTMwIFEyMDAgNDAgMjkwIDEzMCBRMjAwIDE3NSAxMTAgMTMwWiIgZmlsbD0iIzZmOWE0NiIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiM5YmJmNmEiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMTAiIHI9IjE0IiBmaWxsPSIjOWJiZjZhIi8+PGNpcmNsZSBjeD0iMjQwIiBjeT0iMTIwIiByPSIxNCIgZmlsbD0iIzliYmY2YSIvPgo8L3N2Zz4=" },
+  { id: "bhindi", name: "Lady Finger (Bhindi)", category: "Vegetables", price: 30, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxhZHkgRmluZ2VyIChCaGluZGkpIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFNERDQzAiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPHBhdGggZD0iTTE1MCA3MCBRMTY0IDEzMCAxNTQgMTgwIFExNDQgMTMwIDE0MiA3MFoiIGZpbGw9IiM1ZjhhM2MiLz48cGF0aCBkPSJNMjAwIDcwIFEyMTQgMTMwIDIwNCAxODAgUTE5NCAxMzAgMTkyIDcwWiIgZmlsbD0iIzVmOGEzYyIvPjxwYXRoIGQ9Ik0yNTAgNzAgUTI2NCAxMzAgMjU0IDE4MCBRMjQ0IDEzMCAyNDIgNzBaIiBmaWxsPSIjNWY4YTNjIi8+Cjwvc3ZnPg==" },
+  { id: "cucumber", name: "Cucumber (Kheera)", category: "Vegetables", price: 20, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkN1Y3VtYmVyIChLaGVlcmEpIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFNERDQzAiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzUgMjAwIDEyMCkiPjxyZWN0IHg9IjExMCIgeT0iOTUiIHdpZHRoPSIxODAiIGhlaWdodD0iNTAiIHJ4PSIyNSIgZmlsbD0iIzVjOGY0NSIvPjxyZWN0IHg9IjEyNSIgeT0iMTA1IiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMiIvPjwvZz4KPC9zdmc+" },
+  { id: "garlic", name: "Garlic (Lehsun)", category: "Vegetables", price: 40, packLabel: "250 g", packSize: 250, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdhcmxpYyAoTGVoc3VuKSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRTREQ0MwIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0yMDAgNTUgUTI1MCA5MCAyNDUgMTMwIFEyMzAgMTc1IDIwMCAxNzUgUTE3MCAxNzUgMTU1IDEzMCBRMTUwIDkwIDIwMCA1NVoiIGZpbGw9IiNFRkU2RDIiLz48cGF0aCBkPSJNMjAwIDU1IHE0IC0yMCAxMCAtMjYiIHN0cm9rZT0iI0VGRTZEMiIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTIwMCA2MCBMMjAwIDE3MiBNMTgyIDc1IFExNjggMTI1IDE5MCAxNzIgTTIxOCA3NSBRMjMyIDEyNSAyMTAgMTcyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==" },
+  { id: "ginger", name: "Ginger (Adrak)", category: "Vegetables", price: 15, packLabel: "100 g", packSize: 100, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdpbmdlciAoQWRyYWspIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFNERDQzAiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPHBhdGggZD0iTTEyMCAxNDAgUTEzMCAxMTAgMTY1IDExNSBRMTgwIDgwIDIxNSA5NSBRMjQwIDc1IDI3MCAxMDAgUTI5MCAxMzAgMjYwIDE0OCBRMjIwIDE2MCAxOTAgMTUwIFExNTAgMTY1IDEyMCAxNDBaIiBmaWxsPSIjQzlBNTZBIi8+Cjwvc3ZnPg==" },
+  { id: "greenchilli", name: "Green Chilli", category: "Vegetables", price: 10, packLabel: "100 g", packSize: 100, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyZWVuIENoaWxsaSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRTREQ0MwIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0xMTAgOTAgUTIzMCA3MCAyOTAgMTYwIFEyMDAgMTQwIDEyMCAxMjVaIiBmaWxsPSIjNGY5YTNhIi8+PHJlY3QgeD0iMTAwIiB5PSI4NiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEyIiByeD0iNSIgZmlsbD0iIzNmNWEzYiIgdHJhbnNmb3JtPSJyb3RhdGUoLTggMTEwIDkyKSIvPgo8L3N2Zz4=" },
+  { id: "coriander", name: "Fresh Coriander", category: "Vegetables", price: 10, packLabel: "100 g", packSize: 100, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZyZXNoIENvcmlhbmRlciI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRTREQ0MwIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMDUiIHJ4PSIyNiIgcnk9IjYyIiBmaWxsPSIjNWE5YTQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgtNDAgMjAwIDE2MCkiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTA1IiByeD0iMjYiIHJ5PSI2MiIgZmlsbD0iIzVhOWE0NSIgdHJhbnNmb3JtPSJyb3RhdGUoMCAyMDAgMTYwKSIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMDUiIHJ4PSIyNiIgcnk9IjYyIiBmaWxsPSIjNWE5YTQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg0MCAyMDAgMTYwKSIvPjxyZWN0IHg9IjE5NiIgeT0iMTUwIiB3aWR0aD0iOCIgaGVpZ2h0PSI0NSIgZmlsbD0iIzNmNWEzYiIvPgo8L3N2Zz4=" },
+
+  { id: "banana", name: "Banana (Kela)", category: "Fruits", price: 60, packLabel: "12 pieces", packSize: 12, unit: "pcs", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJhbmFuYSAoS2VsYSkiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0VCRDlDNCIvPjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyNzYiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjAwIiByeD0iMTA1IiByeT0iMTIiIGZpbGw9IiMzODNCMzAiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTEwIDcwIFExNDAgMTkwIDI5MCAxNDAgUTE4MCAxNzAgMTEwIDcwWiIgZmlsbD0iI0YwQ0Y1NSIgc3Ryb2tlPSIjYjk5NjJmIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTI0IDcwIFExNTQgMTkwIDI5NiAxNDAgUTE5NCAxNzAgMTI0IDcwWiIgZmlsbD0iI0YwQ0Y1NSIgc3Ryb2tlPSIjYjk5NjJmIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTM4IDcwIFExNjggMTkwIDMwMiAxNDAgUTIwOCAxNzAgMTM4IDcwWiIgZmlsbD0iI0YwQ0Y1NSIgc3Ryb2tlPSIjYjk5NjJmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+" },
+  { id: "apple", name: "Apple (Seb)", category: "Fruits", price: 150, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFwcGxlIChTZWIpIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFQkQ5QzQiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIwIiByPSI2MiIgZmlsbD0iI0I4MzUyRSIvPjxlbGxpcHNlIGN4PSIxODAiIGN5PSIxMDAiIHJ4PSIxNCIgcnk9IjIyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjIiIHRyYW5zZm9ybT0icm90YXRlKDMwIDE4MCAxMDApIi8+PHBhdGggZD0iTTIwMCA2MCBxOCAtMjIgMzAgLTIyIHEtNCAyMiAtMzAgMjIiIGZpbGw9IiM1MjZCNEQiLz4KPC9zdmc+" },
+  { id: "orange", name: "Orange (Santra)", category: "Fruits", price: 80, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik9yYW5nZSAoU2FudHJhKSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRUJEOUM0Ii8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEyMCIgcj0iNjIiIGZpbGw9IiNFODg5MkIiLz48ZWxsaXBzZSBjeD0iMTgwIiBjeT0iMTAwIiByeD0iMTQiIHJ5PSIyMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjIyIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAxODAgMTAwKSIvPgo8L3N2Zz4=" },
+  { id: "guava", name: "Guava (Amrood)", category: "Fruits", price: 70, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikd1YXZhIChBbXJvb2QpIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFQkQ5QzQiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIwIiByPSI2MiIgZmlsbD0iI0E4QzE2QSIvPjxlbGxpcHNlIGN4PSIxODAiIGN5PSIxMDAiIHJ4PSIxNCIgcnk9IjIyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjIiIHRyYW5zZm9ybT0icm90YXRlKDMwIDE4MCAxMDApIi8+PHBhdGggZD0iTTIwMCA2MCBxOCAtMjIgMzAgLTIyIHEtNCAyMiAtMzAgMjIiIGZpbGw9IiM1MjZCNEQiLz4KPC9zdmc+" },
+
+  { id: "rice", name: "Basmati Rice", category: "Staples & Spices", price: 110, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJhc21hdGkgUmljZSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjREREMEFFIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0xMzAgNzAgTDI3MCA3MCBMMjg1IDE3NSBRMjAwIDE5MCAxMTUgMTc1WiIgZmlsbD0iI0YwRThEMCIgc3Ryb2tlPSIjN2E2YTQ1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTM1IDcwIFEyMDAgNTAgMjY1IDcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3YTZhNDUiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjE1MCIgeT0iMTA1IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0Y0RjBFNiIvPjx0ZXh0IHg9IjIwMCIgeT0iMTMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzM4M0IzMCI+UmljZTwvdGV4dD4KPC9zdmc+" },
+  { id: "atta", name: "Wheat Flour (Atta)", category: "Staples & Spices", price: 45, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IldoZWF0IEZsb3VyIChBdHRhKSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjREREMEFFIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0xMzAgNzAgTDI3MCA3MCBMMjg1IDE3NSBRMjAwIDE5MCAxMTUgMTc1WiIgZmlsbD0iI0U5RDlCNCIgc3Ryb2tlPSIjN2E2YTQ1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTM1IDcwIFEyMDAgNTAgMjY1IDcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3YTZhNDUiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjE1MCIgeT0iMTA1IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0Y0RjBFNiIvPjx0ZXh0IHg9IjIwMCIgeT0iMTMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzM4M0IzMCI+QXR0YTwvdGV4dD4KPC9zdmc+" },
+  { id: "toordal", name: "Toor Dal", category: "Staples & Spices", price: 70, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRvb3IgRGFsIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNEREQwQUUiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPHBhdGggZD0iTTExMCAxNzAgUTEyMCA5MCAyMDAgODUgUTI4MCA5MCAyOTAgMTcwWiIgZmlsbD0iI0UzQjYzQyIvPjxlbGxpcHNlIGN4PSIxODciIGN5PSIxNDkiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg5OSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNjUiIGN5PSIxMzkiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxOTMiIGN5PSIxMzUiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg3MiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNzgiIGN5PSIxNDgiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTY5IiBjeT0iMTI1IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoODUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjQ4IiBjeT0iMTM5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNTggMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTgyIiBjeT0iMTU0IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTQwIiBjeT0iMTYyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTA1IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIxNSIgY3k9IjE1OCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDk4IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIzNSIgY3k9IjEzNSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDg0IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIwOSIgY3k9IjE0OSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDYgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTQ4IiBjeT0iMTYyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTYxIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1NyIgY3k9IjE0NSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDM4IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE1MiIgY3k9IjEzNSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE2MiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNTkiIGN5PSIxNjEiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgyMiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMzQiIGN5PSIxNjUiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg3NiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMjciIGN5PSIxNTYiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgyNiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIxNTIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgyNiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNDEiIGN5PSIxMjEiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg1MyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNDIiIGN5PSIxNTEiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjcgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTYyIiBjeT0iMTU5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTUzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI2MCIgY3k9IjE0NiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDExMyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMDkiIGN5PSIxNDciIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg0NiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNTgiIGN5PSIxMjAiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNDUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjIzIiBjeT0iMTUwIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoOTYgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjUzIiBjeT0iMTMyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTE2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIzOSIgY3k9IjE1NyIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDkyIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE5NSIgY3k9IjEyOSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE0MyAyMDAgMTQwKSIvPgo8L3N2Zz4=" },
+  { id: "moongdal", name: "Moong Dal", category: "Staples & Spices", price: 60, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vb25nIERhbCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjREREMEFFIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0xMTAgMTcwIFExMjAgOTAgMjAwIDg1IFEyODAgOTAgMjkwIDE3MFoiIGZpbGw9IiNCOEM0NkEiLz48ZWxsaXBzZSBjeD0iMTc1IiBjeT0iMTI3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTI4IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIwMSIgY3k9IjE1NiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDQ2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE5OSIgY3k9IjEzOSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE1MCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNDkiIGN5PSIxNTEiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMDMgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjA2IiBjeT0iMTUyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNTEgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTk3IiBjeT0iMTI3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNzIiIGN5PSIxNDYiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE5MyIgY3k9IjE0MiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE0MiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxOTQiIGN5PSIxNTEiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNDEgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTk1IiBjeT0iMTMxIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTQgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjU5IiBjeT0iMTM2IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ1IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIxNiIgY3k9IjEzMiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDIzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE5OSIgY3k9IjE2NSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDg5IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1MyIgY3k9IjEzOCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDMzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE2OSIgY3k9IjEyMSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDU1IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1MSIgY3k9IjEzNyIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDcwIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIzMCIgY3k9IjEyMyIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDYwIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIwNCIgY3k9IjEzMCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE1NyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxOTUiIGN5PSIxMjUiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgyMSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNDAiIGN5PSIxNjMiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgyMCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMjMiIGN5PSIxMzIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgzMyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMTEiIGN5PSIxMjkiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMTIgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTk5IiBjeT0iMTUxIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTQzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE3MCIgY3k9IjE0MiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDc3IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE2NSIgY3k9IjEyMyIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDEwNCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNTMiIGN5PSIxNDciIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMDAgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjQ3IiBjeT0iMTIzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTY5IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIzMiIgY3k9IjEyNSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDkyIDIwMCAxNDApIi8+Cjwvc3ZnPg==" },
+  { id: "chana", name: "Kabuli Chana (Chickpeas)", category: "Staples & Spices", price: 55, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkthYnVsaSBDaGFuYSAoQ2hpY2twZWFzKSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjREREMEFFIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxwYXRoIGQ9Ik0xMTAgMTcwIFExMjAgOTAgMjAwIDg1IFEyODAgOTAgMjkwIDE3MFoiIGZpbGw9IiNEOUI3N0EiLz48ZWxsaXBzZSBjeD0iMTk3IiBjeT0iMTU3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTExIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE5OCIgY3k9IjEyMiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDEzMSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMjYiIGN5PSIxNjIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjEgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMTYzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTczIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1MiIgY3k9IjE2NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDg4IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE1MiIgY3k9IjE2NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDgxIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1OCIgY3k9IjEyNSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDY0IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE3NSIgY3k9IjE1MSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE3MCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxODQiIGN5PSIxNTgiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNjkgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjAyIiBjeT0iMTM3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTA0IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE0MyIgY3k9IjE0NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDEzOCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMTMiIGN5PSIxNjMiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMTggMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjU4IiBjeT0iMTYzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNTAgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTU2IiBjeT0iMTMyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMzYgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTc4IiBjeT0iMTUxIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTUyIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE2MSIgY3k9IjE0OSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDQgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTc5IiBjeT0iMTU5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTQ4IiBjeT0iMTIzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNjkgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTgxIiBjeT0iMTMyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTQgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTUxIiBjeT0iMTQ2IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMzAgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjQzIiBjeT0iMTM5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoOTIgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjA2IiBjeT0iMTYzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMjkgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjIzIiBjeT0iMTQ5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNzQgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTc3IiBjeT0iMTU2IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTY4IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE2NyIgY3k9IjEzNSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDk2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIyMCIgY3k9IjE2NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNDAiIGN5PSIxMjEiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg3NyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNTkiIGN5PSIxNDAiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMTMgMjAwIDE0MCkiLz4KPC9zdmc+" },
+  { id: "rajma", name: "Rajma", category: "Staples & Spices", price: 80, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJham1hIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNEREQwQUUiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPHBhdGggZD0iTTExMCAxNzAgUTEyMCA5MCAyMDAgODUgUTI4MCA5MCAyOTAgMTcwWiIgZmlsbD0iIzhFMkYyQSIvPjxlbGxpcHNlIGN4PSIxOTYiIGN5PSIxNDgiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg3NSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNTkiIGN5PSIxMzYiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjMgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjI0IiBjeT0iMTI1IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoOTggMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjM1IiBjeT0iMTI1IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTkgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjI0IiBjeT0iMTMyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNzQgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTQ5IiBjeT0iMTYwIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNzggMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjQ3IiBjeT0iMTU5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTY4IiBjeT0iMTYyIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMzIgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTgyIiBjeT0iMTM1IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNzAgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjE2IiBjeT0iMTYzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNDQiIGN5PSIxNTgiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg0MSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNjkiIGN5PSIxNTkiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNDIgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTk0IiBjeT0iMTQ3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTYzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE4NiIgY3k9IjE1MSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE3OSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNjYiIGN5PSIxMjYiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg4IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE0NCIgY3k9IjE0MSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE1OSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxODIiIGN5PSIxMjciIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg1IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIxMyIgY3k9IjEzMCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE1NiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNDEiIGN5PSIxNDUiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMTIgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTQ2IiBjeT0iMTQzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTg3IiBjeT0iMTIzIiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoODkgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTk0IiBjeT0iMTI0IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNjQgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjMzIiBjeT0iMTU0IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTczIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1NyIgY3k9IjE1NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE3IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE2NSIgY3k9IjE1MiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDU3IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIxMyIgY3k9IjE0NiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE2OSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxOTgiIGN5PSIxMzAiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNDIiIGN5PSIxNDMiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg1NCAyMDAgMTQwKSIvPgo8L3N2Zz4=" },
+  { id: "poha", name: "Poha", category: "Staples & Spices", price: 40, packLabel: "500 g", packSize: 500, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBvaGEiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0RERDBBRSIvPjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyNzYiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjAwIiByeD0iMTA1IiByeT0iMTIiIGZpbGw9IiMzODNCMzAiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTEwIDE3MCBRMTIwIDkwIDIwMCA4NSBRMjgwIDkwIDI5MCAxNzBaIiBmaWxsPSIjRUZEOThBIi8+PGVsbGlwc2UgY3g9IjE4NyIgY3k9IjE0OSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDk5IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE2NSIgY3k9IjEzOSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDEzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE5MyIgY3k9IjEzNSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDcyIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE3OCIgY3k9IjE0OCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDEyNSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNjkiIGN5PSIxMjUiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg4NSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNDgiIGN5PSIxMzkiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg1OCAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxODIiIGN5PSIxNTQiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNDAiIGN5PSIxNjIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMDUgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjE1IiBjeT0iMTU4IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoOTggMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjM1IiBjeT0iMTM1IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoODQgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjA5IiBjeT0iMTQ5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoNiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNDgiIGN5PSIxNjIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNjEgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjU3IiBjeT0iMTQ1IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMzggMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTUyIiBjeT0iMTM1IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTYyIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1OSIgY3k9IjE2MSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDIyIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIzNCIgY3k9IjE2NSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDc2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIyNyIgY3k9IjE1NiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDI2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1MCIgY3k9IjE1MiIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDI2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjE0MSIgY3k9IjEyMSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDUzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI0MiIgY3k9IjE1MSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDEyNyAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIxNjIiIGN5PSIxNTkiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNTMgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjYwIiBjeT0iMTQ2IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTEzIDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjIwOSIgY3k9IjE0NyIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDQ2IDIwMCAxNDApIi8+PGVsbGlwc2UgY3g9IjI1OCIgY3k9IjEyMCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiIHRyYW5zZm9ybT0icm90YXRlKDE0NSAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyMjMiIGN5PSIxNTAiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSg5NiAyMDAgMTQwKSIvPjxlbGxpcHNlIGN4PSIyNTMiIGN5PSIxMzIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjQ1IiB0cmFuc2Zvcm09InJvdGF0ZSgxMTYgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjM5IiBjeT0iMTU3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoOTIgMjAwIDE0MCkiLz48ZWxsaXBzZSBjeD0iMTk1IiBjeT0iMTI5IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTQzIDIwMCAxNDApIi8+Cjwvc3ZnPg==" },
+  { id: "oil", name: "Cooking Oil", category: "Staples & Spices", price: 150, packLabel: "1 litre", packSize: 1000, unit: "ml", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvb2tpbmcgT2lsIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNEREQwQUUiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPHJlY3QgeD0iMTcwIiB5PSI0MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzhhNmIyYSIvPjxwYXRoIGQ9Ik0xNzUgNzAgTDIyNSA3MCBMMjUwIDExMCBMMjUwIDE4MCBMMTUwIDE4MCBMMTUwIDExMFoiIGZpbGw9IiNFOUMyNEIiIHN0cm9rZT0iI2IwOGEyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTY1IiB5PSIxMTUiIHdpZHRoPSI3MCIgaGVpZ2h0PSI0MCIgcng9IjUiIGZpbGw9IiNGNEYwRTYiLz4KPC9zdmc+" },
+  { id: "salt", name: "Salt", category: "Staples & Spices", price: 22, packLabel: "1 kg", packSize: 1000, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNhbHQiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0RERDBBRSIvPjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyNzYiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjAwIiByeD0iMTA1IiByeT0iMTIiIGZpbGw9IiMzODNCMzAiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTMwIDcwIEwyNzAgNzAgTDI4NSAxNzUgUTIwMCAxOTAgMTE1IDE3NVoiIGZpbGw9IiNGN0Y1RUUiIHN0cm9rZT0iIzdhNmE0NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTEzNSA3MCBRMjAwIDUwIDI2NSA3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2E2YTQ1IiBzdHJva2Utd2lkdGg9IjQiLz48cmVjdCB4PSIxNTAiIHk9IjEwNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGNEYwRTYiLz48dGV4dCB4PSIyMDAiIHk9IjEzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiMzODNCMzAiPlNhbHQ8L3RleHQ+Cjwvc3ZnPg==" },
+  { id: "turmeric", name: "Turmeric Powder (Haldi)", category: "Staples & Spices", price: 30, packLabel: "100 g", packSize: 100, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlR1cm1lcmljIFBvd2RlciAoSGFsZGkpIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNEREQwQUUiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPHJlY3QgeD0iMTU1IiB5PSI1NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjI1IiByeD0iNiIgZmlsbD0iIzM4M0IzMCIvPjxyZWN0IHg9IjE0NSIgeT0iODAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTA1IiByeD0iMTIiIGZpbGw9IiNFMEE4MUYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxNjAiIHk9IjExMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjQwIiByeD0iNSIgZmlsbD0iI0Y0RjBFNiIvPgo8L3N2Zz4=" },
+  { id: "cumin", name: "Cumin Seeds (Jeera)", category: "Staples & Spices", price: 50, packLabel: "100 g", packSize: 100, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkN1bWluIFNlZWRzIChKZWVyYSkiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0RERDBBRSIvPjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjM3NiIgaGVpZ2h0PSIyNzYiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjAwIiByeD0iMTA1IiByeT0iMTIiIGZpbGw9IiMzODNCMzAiIG9wYWNpdHk9Ii4xMiIvPgo8cmVjdCB4PSIxNTUiIHk9IjU1IiB3aWR0aD0iOTAiIGhlaWdodD0iMjUiIHJ4PSI2IiBmaWxsPSIjMzgzQjMwIi8+PHJlY3QgeD0iMTQ1IiB5PSI4MCIgd2lkdGg9IjExMCIgaGVpZ2h0PSIxMDUiIHJ4PSIxMiIgZmlsbD0iIzlDN0I0QSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE2MCIgeT0iMTEwIiB3aWR0aD0iODAiIGhlaWdodD0iNDAiIHJ4PSI1IiBmaWxsPSIjRjRGMEU2Ii8+Cjwvc3ZnPg==" },
+  { id: "chillipowder", name: "Red Chilli Powder", category: "Staples & Spices", price: 40, packLabel: "100 g", packSize: 100, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJlZCBDaGlsbGkgUG93ZGVyIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNEREQwQUUiLz48cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIzNzYiIGhlaWdodD0iMjc2IiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIwMCIgcng9IjEwNSIgcnk9IjEyIiBmaWxsPSIjMzgzQjMwIiBvcGFjaXR5PSIuMTIiLz4KPHJlY3QgeD0iMTU1IiB5PSI1NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjI1IiByeD0iNiIgZmlsbD0iIzM4M0IzMCIvPjxyZWN0IHg9IjE0NSIgeT0iODAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTA1IiByeD0iMTIiIGZpbGw9IiNCMzMzMUYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxNjAiIHk9IjExMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjQwIiByeD0iNSIgZmlsbD0iI0Y0RjBFNiIvPgo8L3N2Zz4=" },
+  { id: "garammasala", name: "Garam Masala", category: "Staples & Spices", price: 35, packLabel: "50 g", packSize: 50, unit: "g", image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdhcmFtIE1hc2FsYSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjREREMEFFIi8+PHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjI3NiIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyMDAiIHJ4PSIxMDUiIHJ5PSIxMiIgZmlsbD0iIzM4M0IzMCIgb3BhY2l0eT0iLjEyIi8+CjxyZWN0IHg9IjE1NSIgeT0iNTUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyNSIgcng9IjYiIGZpbGw9IiMzODNCMzAiLz48cmVjdCB4PSIxNDUiIHk9IjgwIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjEwNSIgcng9IjEyIiBmaWxsPSIjNkU0QTJGIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTYwIiB5PSIxMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI0MCIgcng9IjUiIGZpbGw9IiNGNEYwRTYiLz4KPC9zdmc+" }
+];
+
+// Ingredients the recipes need that are NOT in the product list above.
+// They go on the "buy elsewhere" list and never into the cart.
+const otherIngredients = {
+  paneer: { name: "Paneer", unit: "g" },
+  curd: { name: "Curd (Dahi)", unit: "g" },
+  ghee: { name: "Ghee", unit: "g" },
+  eggs: { name: "Eggs", unit: "pcs" },
+  bread: { name: "Bread slices", unit: "pcs" }
+};
+
+// Recipes (dairy and vegan dishes are mixed so plans have variety). "ingredients" is the amount needed PER PERSON for one serving.
+// diet is "vegan", "vegetarian" (uses dairy) or "egg".
+const recipes = [
+  { name: "Vegetable poha", meals: ["breakfast"], diet: "vegan",
+    ingredients: { poha: 60, onion: 20, potato: 30, peas: 15, greenchilli: 2, oil: 8, turmeric: 0.5, salt: 2 } },
+  { name: "Egg bhurji with bread", meals: ["breakfast"], diet: "egg",
+    ingredients: { eggs: 2, bread: 2, onion: 25, tomato: 25, greenchilli: 2, oil: 8, turmeric: 0.5, salt: 1 } },
+  { name: "Aloo paratha with curd", meals: ["breakfast"], diet: "vegetarian",
+    ingredients: { atta: 80, potato: 100, greenchilli: 3, oil: 10, curd: 80, salt: 2, cumin: 1 } },
+  { name: "Moong dal chilla", meals: ["breakfast"], diet: "vegan",
+    ingredients: { moongdal: 50, onion: 15, tomato: 20, greenchilli: 2, coriander: 5, oil: 8, salt: 2 } },
+  { name: "Fruit chaat", meals: ["breakfast"], diet: "vegan",
+    ingredients: { apple: 80, orange: 80, banana: 1 } },
+  { name: "Dal tadka with rice", meals: ["lunch", "dinner"], diet: "vegan",
+    ingredients: { toordal: 50, rice: 70, onion: 25, tomato: 30, garlic: 3, cumin: 1, turmeric: 1, chillipowder: 1, oil: 10, salt: 3 } },
+  { name: "Palak paneer with roti", meals: ["lunch", "dinner"], diet: "vegetarian",
+    ingredients: { spinach: 150, paneer: 60, atta: 70, onion: 25, tomato: 30, garlic: 3, ginger: 3, oil: 10, garammasala: 1, salt: 3 } },
+  { name: "Egg curry with rice", meals: ["lunch", "dinner"], diet: "egg",
+    ingredients: { eggs: 2, rice: 70, onion: 40, tomato: 40, ginger: 3, garlic: 3, oil: 12, turmeric: 1, chillipowder: 1, salt: 3 } },
+  { name: "Rajma chawal", meals: ["lunch", "dinner"], diet: "vegan",
+    ingredients: { rajma: 50, rice: 70, onion: 30, tomato: 40, ginger: 3, garlic: 3, oil: 10, turmeric: 1, chillipowder: 1, garammasala: 1, salt: 3 } },
+  { name: "Moong dal khichdi with curd", meals: ["lunch", "dinner"], diet: "vegetarian",
+    ingredients: { rice: 50, moongdal: 30, carrot: 30, peas: 20, ghee: 8, cumin: 1, turmeric: 1, salt: 3, curd: 80 } },
+  { name: "Chole with roti", meals: ["lunch", "dinner"], diet: "vegan",
+    ingredients: { chana: 50, atta: 70, onion: 30, tomato: 40, ginger: 3, oil: 10, turmeric: 1, chillipowder: 1, garammasala: 1, salt: 3 } },
+  { name: "Vegetable pulao with raita", meals: ["lunch", "dinner"], diet: "vegetarian",
+    ingredients: { rice: 80, peas: 25, carrot: 30, onion: 20, ginger: 2, ghee: 8, cumin: 1, salt: 3, curd: 80, cucumber: 40 } },
+  { name: "Bhindi sabzi with roti", meals: ["lunch", "dinner"], diet: "vegan",
+    ingredients: { bhindi: 120, atta: 70, onion: 25, oil: 12, turmeric: 1, chillipowder: 1, cumin: 1, salt: 3 } },
+  { name: "Mixed vegetables with roti", meals: ["lunch", "dinner"], diet: "vegan",
+    ingredients: { potato: 60, cauliflower: 60, carrot: 40, peas: 30, tomato: 30, onion: 25, atta: 70, coriander: 5, oil: 10, turmeric: 1, cumin: 1, salt: 3 } },
+  { name: "Aloo gobhi with roti", meals: ["lunch", "dinner"], diet: "vegan",
+    ingredients: { potato: 70, cauliflower: 100, tomato: 30, onion: 25, atta: 70, coriander: 5, oil: 10, turmeric: 1, cumin: 1, salt: 3 } }
+];
+
+
+// cart.js - cart functions shared by every page.
+// The cart is saved in localStorage as an object: { productId: quantity }
+
+const CART_KEY = "guruNanakCart";
+
+function getCart() {
+  try {
+    const savedCart = localStorage.getItem(CART_KEY);
+    if (savedCart === null) {
+      return {};
+    }
+    return JSON.parse(savedCart);
+  } catch (error) {
+    return {}; // storage blocked or data damaged: start with an empty cart
+  }
+}
+
+function saveCart(cart) {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch (error) {
+    console.log("Could not save the cart", error);
+  }
+  updateCartCount();
+}
+
+function findProduct(productId) {
+  return products.find(function (product) {
+    return product.id === productId;
+  });
+}
+
+function addToCart(productId, quantity) {
+  const cart = getCart();
+  cart[productId] = (cart[productId] || 0) + quantity;
+  saveCart(cart);
+}
+
+function setCartQuantity(productId, quantity) {
+  const cart = getCart();
+  if (quantity < 1) {
+    delete cart[productId];
+  } else {
+    cart[productId] = quantity;
+  }
+  saveCart(cart);
+}
+
+function clearCart() {
+  saveCart({});
+}
+
+// Returns a list like [{ product, quantity, lineTotal }, ...]
+function getCartItems() {
+  const cart = getCart();
+  const items = [];
+  for (const productId in cart) {
+    const product = findProduct(productId);
+    if (product) {
+      items.push({ product: product, quantity: cart[productId], lineTotal: product.price * cart[productId] });
+    }
+  }
+  return items;
+}
+
+function getCartTotal() {
+  let total = 0;
+  for (const item of getCartItems()) {
+    total = total + item.lineTotal;
+  }
+  return total;
+}
+
+function updateCartCount() {
+  let count = 0;
+  for (const item of getCartItems()) {
+    count = count + item.quantity;
+  }
+  const badge = document.getElementById("cartCount");
+  if (badge) {
+    badge.textContent = count;
+  }
+}
+
+
+// main.js - runs on every page: mobile menu, cart badge and small messages.
+
+const menuButton = document.getElementById("menuButton");
+const mainNav = document.getElementById("mainNav");
+
+menuButton.addEventListener("click", function () {
+  const isOpen = mainNav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", isOpen);
+});
+
+// One-file site: show the page named in the address (#shop, #cart ...)
+function showPage() {
+  const name = location.hash.slice(1) || "home";
+  const pageName = document.getElementById("page-" + name) ? name : "home";
+  for (const page of document.querySelectorAll(".page")) {
+    page.hidden = page.id !== "page-" + pageName;
+  }
+  for (const link of document.querySelectorAll(".main-nav a")) {
+    link.classList.toggle("current", link.getAttribute("href") === "#" + pageName);
+  }
+  mainNav.classList.remove("open");
+  if (pageName === "cart") {
+    showCart(); // refresh the cart every time it is opened
+  }
+  window.scrollTo(0, 0);
+}
+
+// Shows a short message at the bottom of the screen
+let messageTimer;
+function showMessage(text) {
+  const box = document.getElementById("message");
+  box.textContent = text;
+  box.classList.add("show");
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(function () {
+    box.classList.remove("show");
+  }, 2500);
+}
+
+// Builds a WhatsApp link that opens a chat with the shop
+function makeWhatsAppLink(text) {
+  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+}
+
+updateCartCount();
+
+
+// shop.js - product catalogue with category filter, search and add to cart.
+
+let selectedCategory = "All";
+let searchText = "";
+
+function showCategoryButtons() {
+  const names = ["All"].concat(categories);
+  let html = "";
+  for (const name of names) {
+    const activeClass = name === selectedCategory ? " active" : "";
+    html += '<button type="button" class="filter-button' + activeClass + '" data-category="' + name + '">' + name + "</button>";
+  }
+  document.getElementById("categoryButtons").innerHTML = html;
+}
+
+function showProducts() {
+  let html = "";
+  let shown = 0;
+  for (const product of products) {
+    const categoryMatches = selectedCategory === "All" || product.category === selectedCategory;
+    const searchMatches = product.name.toLowerCase().includes(searchText);
+    if (categoryMatches && searchMatches) {
+      shown = shown + 1;
+      html += '<article class="product-card">';
+      html += '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy">';
+      html += "<h3>" + product.name + "</h3>";
+      html += '<p class="pack">' + product.packLabel + "</p>";
+      html += '<p class="price">₹' + product.price + "</p>";
+      html += '<button type="button" class="button button-small" onclick="addProduct(\'' + product.id + '\')">Add to cart</button>';
+      html += "</article>";
+    }
+  }
+  if (shown === 0) {
+    html = '<p class="empty-note">No products found. Try another search or category.</p>';
+  }
+  document.getElementById("productGrid").innerHTML = html;
+}
+
+function addProduct(productId) {
+  addToCart(productId, 1);
+  showMessage(findProduct(productId).name + " added to cart");
+}
+
+document.getElementById("categoryButtons").addEventListener("click", function (event) {
+  const name = event.target.dataset.category;
+  if (name) {
+    selectedCategory = name;
+    showCategoryButtons();
+    showProducts();
+  }
+});
+
+document.getElementById("searchBox").addEventListener("input", function (event) {
+  searchText = event.target.value.trim().toLowerCase();
+  showProducts();
+});
+
+showCategoryButtons();
+showProducts();
+
+
+// planner.js - meal planner. NOT AI: it picks recipes from the list in data.js
+// and multiplies the per-person amounts by family size.
+
+let shopItems = [];   // items the shop sells: { productId, needed, packs }
+let otherItems = [];  // items the shop does not sell: { name, amount, unit }
+
+// ---------- 1. Choosing recipes ----------
+
+function recipeMatchesDiet(recipe, diet) {
+  if (diet === "vegan") {
+    return recipe.diet === "vegan";
+  }
+  if (diet === "vegetarian") {
+    return recipe.diet !== "egg";
+  }
+  return true; // "egg" means vegetarian + eggs, so every recipe is allowed
+}
+
+function hasOnionOrGarlic(recipe) {
+  return recipe.ingredients.onion !== undefined || recipe.ingredients.garlic !== undefined;
+}
+
+// Picks the recipe used least so far, so meals do not repeat too soon.
+// It also avoids repeating a recipe within the same day when it can.
+function pickRecipe(mealName, allowedRecipes, timesUsed, namesUsedToday) {
+  const candidates = allowedRecipes.filter(function (recipe) {
+    return recipe.meals.includes(mealName);
+  });
+  if (candidates.length === 0) {
+    return null;
+  }
+  let best = null;
+  for (const recipe of candidates) {
+    const usedToday = namesUsedToday.includes(recipe.name);
+    const bestUsedToday = best !== null && namesUsedToday.includes(best.name);
+    if (best === null) {
+      best = recipe;
+    } else if (bestUsedToday && !usedToday) {
+      best = recipe;
+    } else if (bestUsedToday === usedToday && (timesUsed[recipe.name] || 0) < (timesUsed[best.name] || 0)) {
+      best = recipe;
+    }
+  }
+  timesUsed[best.name] = (timesUsed[best.name] || 0) + 1;
+  return best;
+}
+
+// Returns a list of days, e.g. [{ day: 1, meals: [{ mealName: "lunch", recipe: {...} }] }]
+function makePlan(days, mealNames, diet, avoidOnionGarlic) {
+  const allowedRecipes = recipes.filter(function (recipe) {
+    if (!recipeMatchesDiet(recipe, diet)) {
+      return false;
+    }
+    return !(avoidOnionGarlic && hasOnionOrGarlic(recipe));
+  });
+
+  const timesUsed = {};
+  const plan = [];
+  for (let day = 1; day <= days; day++) {
+    const namesUsedToday = [];
+    const meals = [];
+    for (const mealName of mealNames) {
+      const recipe = pickRecipe(mealName, allowedRecipes, timesUsed, namesUsedToday);
+      if (recipe !== null) {
+        namesUsedToday.push(recipe.name);
+      }
+      meals.push({ mealName: mealName, recipe: recipe });
+    }
+    plan.push({ day: day, meals: meals });
+  }
+  return plan;
+}
+
+// ---------- 2. Combining ingredients ----------
+
+// One total per ingredient id, so the same ingredient is never listed twice.
+function addUpIngredients(plan, people) {
+  const totals = {};
+  for (const day of plan) {
+    for (const meal of day.meals) {
+      if (meal.recipe === null) {
+        continue;
+      }
+      for (const id in meal.recipe.ingredients) {
+        const amount = meal.recipe.ingredients[id] * people;
+        totals[id] = (totals[id] || 0) + amount;
+      }
+    }
+  }
+  return totals;
+}
+
+// Splits the totals into "sold by the shop" and "buy elsewhere"
+function buildGroceryLists(totals) {
+  shopItems = [];
+  otherItems = [];
+
+  for (const product of products) {
+    if (totals[product.id]) {
+      const needed = Math.round(totals[product.id] * 100) / 100;
+      shopItems.push({ productId: product.id, needed: needed, packs: Math.ceil(needed / product.packSize) });
+    }
+  }
+  for (const id in otherIngredients) {
+    if (totals[id]) {
+      const info = otherIngredients[id];
+      otherItems.push({ name: info.name, amount: Math.ceil(totals[id]), unit: info.unit });
+    }
+  }
+}
+
+// ---------- 3. Showing the results ----------
+
+function formatAmount(amount, unit) {
+  if (unit === "g" && amount >= 1000) {
+    return Math.round(amount / 10) / 100 + " kg";
+  }
+  if (unit === "ml" && amount >= 1000) {
+    return Math.round(amount / 10) / 100 + " L";
+  }
+  return Math.round(amount * 10) / 10 + " " + unit;
+}
+
+function showPlan(plan) {
+  let html = "";
+  for (const day of plan) {
+    html += '<div class="day-card"><h3>Day ' + day.day + "</h3><ul>";
+    for (const meal of day.meals) {
+      const mealLabel = meal.mealName.charAt(0).toUpperCase() + meal.mealName.slice(1);
+      if (meal.recipe === null) {
+        html += "<li><strong>" + mealLabel + ":</strong> no recipe matches your choices</li>";
+      } else {
+        html += "<li><strong>" + mealLabel + ":</strong> " + meal.recipe.name + "</li>";
+      }
+    }
+    html += "</ul></div>";
+  }
+  document.getElementById("planList").innerHTML = html;
+}
+
+function showShopList() {
+  const box = document.getElementById("shopList");
+  if (shopItems.length === 0) {
+    box.innerHTML = '<p class="empty-note">No shop items in this plan.</p>';
+    document.getElementById("shopSubtotal").textContent = "₹0";
+    return;
+  }
+  let html = "";
+  let subtotal = 0;
+  for (let i = 0; i < shopItems.length; i++) {
+    const item = shopItems[i];
+    const product = findProduct(item.productId);
+    subtotal = subtotal + product.price * item.packs;
+    html += '<div class="list-row">';
+    html += '<div class="list-name"><strong>' + product.name + "</strong><br><small>Need about " + formatAmount(item.needed, product.unit) + " · pack: " + product.packLabel + "</small></div>";
+    html += '<div class="qty-box"><input type="number" min="1" value="' + item.packs + '" aria-label="Packs of ' + product.name + '" onchange="changePacks(' + i + ', this.value)"><span>packs</span></div>';
+    html += '<div class="line-total">₹' + product.price * item.packs + "</div>";
+    html += '<button type="button" class="remove-button" onclick="removeShopItem(' + i + ')">Remove</button>';
+    html += "</div>";
+  }
+  box.innerHTML = html;
+  document.getElementById("shopSubtotal").textContent = "₹" + subtotal;
+}
+
+function showOtherList() {
+  const box = document.getElementById("otherList");
+  if (otherItems.length === 0) {
+    box.innerHTML = '<p class="empty-note">Nothing here yet. You can add your own items below.</p>';
+    return;
+  }
+  let html = "";
+  for (let i = 0; i < otherItems.length; i++) {
+    const item = otherItems[i];
+    html += '<div class="list-row other-row">';
+    html += '<div class="list-name"><strong>' + item.name + "</strong></div>";
+    html += '<div class="qty-box"><input type="number" min="1" value="' + item.amount + '" aria-label="Amount of ' + item.name + '" onchange="changeOtherAmount(' + i + ', this.value)"><span>' + item.unit + "</span></div>";
+    html += '<button type="button" class="remove-button" onclick="removeOtherItem(' + i + ')">Remove</button>';
+    html += "</div>";
+  }
+  box.innerHTML = html;
+}
+
+// ---------- 4. Editing the lists ----------
+
+function changePacks(index, value) {
+  shopItems[index].packs = Math.max(1, parseInt(value) || 1);
+  showShopList();
+}
+
+function removeShopItem(index) {
+  shopItems.splice(index, 1);
+  showShopList();
+}
+
+function changeOtherAmount(index, value) {
+  otherItems[index].amount = Math.max(1, parseInt(value) || 1);
+  showOtherList();
+}
+
+function removeOtherItem(index) {
+  otherItems.splice(index, 1);
+  showOtherList();
+}
+
+function addOwnItem(event) {
+  event.preventDefault();
+  const name = document.getElementById("ownItemName").value.trim();
+  const amount = parseInt(document.getElementById("ownItemAmount").value) || 1;
+  const unit = document.getElementById("ownItemUnit").value;
+  if (name === "") {
+    return;
+  }
+
+  // Do not list the same item twice
+  for (const product of products) {
+    if (product.name.toLowerCase() === name.toLowerCase()) {
+      showMessage(product.name + " is sold by the shop. Please add it from the shop list.");
+      return;
+    }
+  }
+  for (const item of otherItems) {
+    if (item.name.toLowerCase() === name.toLowerCase()) {
+      showMessage(item.name + " is already on the list. Edit its amount instead.");
+      return;
+    }
+  }
+  otherItems.push({ name: name, amount: amount, unit: unit });
+  showOtherList();
+  document.getElementById("ownItemForm").reset();
+}
+
+function addShopItemsToCart() {
+  if (shopItems.length === 0) {
+    showMessage("There are no shop items to add");
+    return;
+  }
+  for (const item of shopItems) {
+    addToCart(item.productId, item.packs);
+  }
+  showMessage(shopItems.length + " items added to your cart");
+  document.getElementById("goToCart").hidden = false;
+}
+
+// ---------- 5. The form ----------
+
+document.getElementById("plannerForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const people = parseInt(document.getElementById("people").value);
+  const days = parseInt(document.getElementById("days").value);
+  const diet = document.getElementById("diet").value;
+  const avoidOnionGarlic = document.getElementById("noOnionGarlic").checked;
+  const mealNames = [];
+  for (const box of document.querySelectorAll('input[name="meal"]:checked')) {
+    mealNames.push(box.value);
+  }
+
+  const errorBox = document.getElementById("plannerError");
+  if (!(people >= 1 && people <= 20) || !(days >= 1 && days <= 7)) {
+    errorBox.textContent = "Please enter 1 to 20 people and 1 to 7 days.";
+    return;
+  }
+  if (mealNames.length === 0) {
+    errorBox.textContent = "Please choose at least one meal.";
+    return;
+  }
+  errorBox.textContent = "";
+
+  const plan = makePlan(days, mealNames, diet, avoidOnionGarlic);
+  buildGroceryLists(addUpIngredients(plan, people));
+
+  document.getElementById("planSummary").textContent = "Plan for " + people + (people === 1 ? " person" : " people") + " for " + days + (days === 1 ? " day" : " days") + ".";
+  showPlan(plan);
+  showShopList();
+  showOtherList();
+  document.getElementById("goToCart").hidden = true;
+  document.getElementById("results").hidden = false;
+  document.getElementById("results").scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("ownItemForm").addEventListener("submit", addOwnItem);
+
+
+// cart-page.js - shows the cart, edits quantities and sends the WhatsApp order.
+
+function showCart() {
+  const items = getCartItems();
+  const listBox = document.getElementById("cartItems");
+  const summaryBox = document.getElementById("cartSummary");
+
+  if (items.length === 0) {
+    listBox.innerHTML = '<p class="empty-note">Your cart is empty. <a href="#shop">Browse the shop</a> or <a href="#planner">plan your meals</a>.</p>';
+    summaryBox.hidden = true;
+    return;
+  }
+
+  summaryBox.hidden = false;
+  let html = "";
+  for (const item of items) {
+    const id = item.product.id;
+    const name = item.product.name;
+    html += '<div class="cart-row">';
+    html += '<div class="cart-name"><strong>' + name + "</strong><br><small>" + item.product.packLabel + " pack · ₹" + item.product.price + " each</small></div>";
+    html += '<div class="qty-box">';
+    html += '<button type="button" aria-label="Decrease quantity of ' + name + '" onclick="changeQuantity(\'' + id + "', " + (item.quantity - 1) + ')">−</button>';
+    html += '<input type="number" min="1" value="' + item.quantity + '" aria-label="Quantity of ' + name + '" onchange="changeQuantity(\'' + id + "', parseInt(this.value))\">";
+    html += '<button type="button" aria-label="Increase quantity of ' + name + '" onclick="changeQuantity(\'' + id + "', " + (item.quantity + 1) + ')">+</button>';
+    html += "</div>";
+    html += '<div class="line-total">₹' + item.lineTotal + "</div>";
+    html += '<button type="button" class="remove-button" onclick="changeQuantity(\'' + id + '\', 0)">Remove</button>';
+    html += "</div>";
+  }
+  listBox.innerHTML = html;
+  document.getElementById("cartTotal").textContent = "₹" + getCartTotal();
+}
+
+function changeQuantity(productId, newQuantity) {
+  if (isNaN(newQuantity)) {
+    newQuantity = 1;
+  }
+  setCartQuantity(productId, newQuantity);
+  showCart();
+}
+
+function emptyCart() {
+  if (confirm("Remove everything from your cart?")) {
+    clearCart();
+    showCart();
+  }
+}
+
+function buildOrderMessage() {
+  const customerName = document.getElementById("customerName").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+
+  let message = "Hello " + SHOP_NAME + ", I would like to order:\n\n";
+  let number = 1;
+  for (const item of getCartItems()) {
+    message += number + ". " + item.product.name + " (" + item.product.packLabel + ") x " + item.quantity + " = ₹" + item.lineTotal + "\n";
+    number = number + 1;
+  }
+  message += "\nTotal: ₹" + getCartTotal();
+  if (customerName !== "") {
+    message += "\nName: " + customerName;
+  }
+  if (address !== "") {
+    message += "\nDelivery address: " + address;
+  }
+  message += "\n\nPlease confirm the final price and delivery time.";
+  return message;
+}
+
+function sendWhatsAppOrder() {
+  if (getCartItems().length === 0) {
+    showMessage("Your cart is empty");
+    return;
+  }
+  window.open(makeWhatsAppLink(buildOrderMessage()), "_blank");
+}
+
+showCart();
+
+
+// contact.js - sends the contact form text to the shop on WhatsApp.
+
+document.getElementById("contactForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const name = document.getElementById("contactName").value.trim();
+  const question = document.getElementById("contactMessage").value.trim();
+  const message = "Hello " + SHOP_NAME + ", my name is " + name + ".\n" + question;
+  window.open(makeWhatsAppLink(message), "_blank");
+});
+
+
+// ---- start ----
+window.addEventListener("hashchange", showPage);
+showPage();
+
+</script>
+</body>
+</html>
